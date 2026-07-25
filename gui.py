@@ -1,3 +1,4 @@
+import sys
 import tkinter as tk
 from tkinter import ttk  # "themed" widgets: вкладки, таблицы, кнопки
 from tkinter import messagebox  # готовые окна сообщений (info, error, warning)
@@ -540,6 +541,12 @@ def main():
     Точка входа для GUI-приложения.
     """
     root = tk.Tk()  # создаём главное окно
+    if getattr(sys, "frozen", False):
+        try:
+            root.iconbitmap(default=sys.executable)
+        except Exception:
+            pass
+
     style = ttk.Style(root)
     style.theme_use("clam")
     app = PortfolioApp(root)    # создаём наш App и передаём окно в него
